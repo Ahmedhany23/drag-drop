@@ -16,7 +16,9 @@ form {
       font-weight: 600;
       text-transform: capitalize;
     }
-   select, input {
+
+    select,
+    input {
       width: 100%;
       padding: 10px;
       border-radius: $small-r;
@@ -27,11 +29,25 @@ form {
       color: $text-main-c;
     }
 
-
     .error-message {
       color: $error-c;
       display: block;
       margin-top: 4px;
+    }
+
+    .password-rules {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: #666;
+    }
+
+    .password-rules ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .password-rules li {
+      margin-bottom: 0.25rem;
     }
   }
   button {

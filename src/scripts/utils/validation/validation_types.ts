@@ -4,4 +4,5 @@ export type validation = {
   required: boolean;
   minLength: number;
   maxLength: number;
+  pattern?: string;
 };

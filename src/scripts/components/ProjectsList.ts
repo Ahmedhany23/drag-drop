@@ -1,4 +1,5 @@
 import { autoBind } from "../decorators/autoBind.js";
+import { authState } from "../store/AuthState.js";
 import { ProjectRules } from "../store/ProjectRules.js";
 import { projectState } from "../store/ProjectState.js";
 import { Ilist } from "../utils/list.types.js";
@@ -17,9 +18,11 @@ export class ProjectsList extends Base<HTMLDivElement> {
 
     // * when refresh page get all projects from localStorage and show them
 
-    if (JSON.parse(localStorage.getItem("projects")!)) {
+    if (
+      JSON.parse(localStorage.getItem(authState.getUserStorageKey("projects"))!)
+    ) {
       const localStorageProjects = JSON.parse(
-        localStorage.getItem("projects")!,
+        localStorage.getItem(authState.getUserStorageKey("projects"))!,
       );
       this._showProjectInDom(localStorageProjects);
     }

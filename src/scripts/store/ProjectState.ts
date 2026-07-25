@@ -1,6 +1,7 @@
 import { Ilist } from "../utils/list.types.js";
+import { authState } from "./AuthState.js";
 import { ListListnertype } from "./ListListnerType.js";
-import { ListModel } from "./listModel.js";
+import { ListModel } from "./ListModel.js";
 
 import { Listnertype } from "./ListnerType.js";
 import { ProjectRules } from "./ProjectRules.js";
@@ -12,13 +13,15 @@ class ProjectState {
   private _listners: Listnertype[] = [];
   private _listListners: ListListnertype[] = [];
   private _localStorageProjects: ProjectRules[] = localStorage.getItem(
-    "projects",
+    authState.getUserStorageKey("projects"),
   )
-    ? JSON.parse(localStorage.getItem("projects")!)
+    ? JSON.parse(localStorage.getItem(authState.getUserStorageKey("projects"))!)
     : [];
 
-  private _localStorageLists: Ilist[] = localStorage.getItem("lists")
-    ? JSON.parse(localStorage.getItem("lists")!)
+  private _localStorageLists: Ilist[] = localStorage.getItem(
+    authState.getUserStorageKey("lists"),
+  )
+    ? JSON.parse(localStorage.getItem(authState.getUserStorageKey("lists"))!)
     : [];
 
   constructor() {
@@ -60,7 +63,10 @@ class ProjectState {
 
     this._runListListners();
 
-    localStorage.setItem("lists", JSON.stringify(this._lists));
+    localStorage.setItem(
+      authState.getUserStorageKey("lists"),
+      JSON.stringify(this._lists),
+    );
   }
 
   /**
@@ -80,8 +86,14 @@ class ProjectState {
     this._runListListners();
     this._runListners();
 
-    localStorage.setItem("lists", JSON.stringify(this._lists));
-    localStorage.setItem("projects", JSON.stringify(this._projects));
+    localStorage.setItem(
+      authState.getUserStorageKey("lists"),
+      JSON.stringify(this._lists),
+    );
+    localStorage.setItem(
+      authState.getUserStorageKey("projects"),
+      JSON.stringify(this._projects),
+    );
   }
 
   /**
@@ -97,7 +109,10 @@ class ProjectState {
 
     this._runListListners();
 
-    localStorage.setItem("lists", JSON.stringify(this._lists));
+    localStorage.setItem(
+      authState.getUserStorageKey("lists"),
+      JSON.stringify(this._lists),
+    );
   }
 
   /**
@@ -137,7 +152,10 @@ class ProjectState {
 
     this._runListners();
 
-    localStorage.setItem("projects", JSON.stringify(this._projects));
+    localStorage.setItem(
+      authState.getUserStorageKey("projects"),
+      JSON.stringify(this._projects),
+    );
   }
 
   /**
@@ -154,7 +172,10 @@ class ProjectState {
 
     this._runListners();
 
-    localStorage.setItem("projects", JSON.stringify(this._projects));
+    localStorage.setItem(
+      authState.getUserStorageKey("projects"),
+      JSON.stringify(this._projects),
+    );
   }
 
   /**
@@ -174,7 +195,10 @@ class ProjectState {
 
     this._runListners();
 
-    localStorage.setItem("projects", JSON.stringify(this._projects));
+    localStorage.setItem(
+      authState.getUserStorageKey("projects"),
+      JSON.stringify(this._projects),
+    );
   }
 
   public changeProjectStatus(projectId: string, newListId: Ilist["id"]): void {
@@ -182,7 +206,10 @@ class ProjectState {
     if (project && project.listId !== newListId) {
       project!.listId = newListId;
       this._runListners();
-      localStorage.setItem("projects", JSON.stringify(this._projects));
+      localStorage.setItem(
+        authState.getUserStorageKey("projects"),
+        JSON.stringify(this._projects),
+      );
     }
   }
 

@@ -18,10 +18,16 @@ export const assignListValidateInputs = (titleValue: string) => {
   return [titleInputRule];
 };
 
+/**
+ * @desc assign pattern validation in inputs
+ * @param1 titleValue :string
+ * @param2 descValue :string
+ * @returns [titleInputRule, descInputRule]: validation[]
+ */
+
 export const assignProjectValidateInputs = (
   titleValue: string,
   descValue: string,
-  
 ) => {
   const titleInputRule: validation = {
     type: "Title",
@@ -38,6 +44,35 @@ export const assignProjectValidateInputs = (
     maxLength: 200,
   };
   return [titleInputRule, descInputRule];
+};
+
+/**
+ * @desc assign pattern validation in inputs
+ * @param1 usernameValue :string
+ * @param2 passwordValue :string
+ * @returns [usernameInputRule, passwordInputRule]: validation[]
+ */
+
+export const assignLoginValidateInputs = (
+  usernameValue: string,
+  passwordValue: string,
+) => {
+  const usernameInputRule: validation = {
+    type: "Username",
+    value: usernameValue,
+    required: true,
+    minLength: 2,
+    maxLength: 50,
+  };
+  const passwordInputRule: validation = {
+    type: "Password",
+    value: passwordValue,
+    required: true,
+    minLength: 8,
+    maxLength: 50,
+    pattern: "^[A-Z](?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{7,}$", //  at least one letter and one number , and first letter must be a capital
+  };
+  return [usernameInputRule, passwordInputRule];
 };
 
 /**
@@ -58,6 +93,13 @@ export const handleValidationErrors = (inputRule: validation): string => {
   }
   if (inputRule.maxLength && trimmedValue.length > inputRule.maxLength) {
     return `${inputRule.type} must be no more than ${inputRule.maxLength} characters.`;
+  }
+
+  if (inputRule.pattern) {
+    const regex = new RegExp(inputRule.pattern);
+    if (!regex.test(trimmedValue)) {
+      return `${inputRule.type} is not valid.`;
+    }
   }
 
   return "";

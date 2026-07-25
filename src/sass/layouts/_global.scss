@@ -12,5 +12,11 @@ body {
   color: $text-main-c;
   width: 100vw;
   height: 100vh;
+}
 
+.btn.logout{
+  position: fixed;
+  top: 5px;
+  right: 10px;
+  cursor: pointer;
 }
