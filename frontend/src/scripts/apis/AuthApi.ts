@@ -17,13 +17,13 @@ class AuthApi {
   private _refreshPromise: Promise<string | null> | null = null;
 
   public async register(
-    username: string,
+    email: string,
     password: string,
   ): Promise<IRegisterResponse> {
     const res = await apiFetch(`/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     });
 
     const data = await res.json();
@@ -38,13 +38,13 @@ class AuthApi {
   }
 
   public async login(
-    username: string,
+    email: string,
     password: string,
   ): Promise<ILoginResponse> {
     const res = await apiFetch(`/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     });
 
     const data = await res.json();
@@ -82,6 +82,7 @@ class AuthApi {
 
     return this._refreshPromise;
   }
+
   public async logout(): Promise<void> {
     const res = await fetch(`${BASE_URL}/auth/logout`, {
       method: "POST",
@@ -107,6 +108,40 @@ class AuthApi {
     }
 
     return data;
+  }
+
+  public async requestPasswordReset(email: string): Promise<void> {
+    const res = await apiFetch("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message);
+  }
+
+  public async verifyResetOtp(
+    email: string,
+    otp: string,
+  ): Promise<{ resetToken: string }> {
+    const res = await apiFetch("/auth/verify-reset-otp", {
+      method: "POST",
+      body: JSON.stringify({ email, otp }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message);
+    return { resetToken: data.resetToken };
+  }
+
+  public async resetPassword(
+    resetToken: string,
+    newPassword: string,
+  ): Promise<void> {
+    const res = await apiFetch("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ resetToken, newPassword }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message);
   }
 }
 

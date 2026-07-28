@@ -35,9 +35,9 @@ class AuthState {
    * @desc register user
    */
 
-  public async register(username: string, password: string) {
+  public async register(email: string, password: string) {
     try {
-      const response = await authApi.register(username, password);
+      const response = await authApi.register(email, password);
 
       return response;
     } catch (err) {
@@ -50,9 +50,9 @@ class AuthState {
    * @desc login user
    */
 
-  public async login(username: string, password: string) {
+  public async login(email: string, password: string) {
     try {
-      const response = await authApi.login(username, password);
+      const response = await authApi.login(email, password);
 
       this._token = response.token;
 
@@ -123,6 +123,48 @@ class AuthState {
       this._runListeners();
 
       return this._user;
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  }
+
+  /**
+   * @desc reset password
+   * @param email : string
+   */
+
+  public async passwordReset(email: string): Promise<void> {
+    try {
+      const response = await authApi.requestPasswordReset(email as string);
+
+      return response;
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  }
+
+  public async verifyOtp(
+    email: string,
+    otp: string,
+  ): Promise<{ resetToken: string }> {
+    try {
+      const response = await authApi.verifyResetOtp(email, otp);
+
+      return response;
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  }
+
+  public async resetPassword(
+    resetToken: string,
+    newPassword: string,
+  ): Promise<void> {
+    try {
+      await authApi.resetPassword(resetToken, newPassword);
     } catch (err) {
       console.error(err);
       throw err;

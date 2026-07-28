@@ -29,25 +29,25 @@ export class LoginForm extends Base<HTMLFormElement> {
   @autoBind
   private async _handleLogin(event: Event): Promise<void> {
     event.preventDefault();
-    const [usernameInput, passwordInput] = this._targetInputs();
-    const [usernameValue, passwordValue] = this._getInputValues(
-      usernameInput,
+    const [emailInput, passwordInput] = this._targetInputs();
+    const [emailValue, passwordValue] = this._getInputValues(
+      emailInput,
       passwordInput,
     );
 
     if (
       this._validateInputsValues(
-        usernameInput,
+        emailInput,
         passwordInput,
-        usernameValue,
+        emailValue,
         passwordValue,
       )
     ) {
       await authState
-        .login(usernameValue, passwordValue)
+        .login(emailValue, passwordValue)
         .then(() => {
           toast.success("Login successful");
-          this._clearInputsValues(usernameInput, passwordInput);
+          this._clearInputsValues(emailInput, passwordInput);
           window.location.href = "/";
         })
         .catch((err) => {
@@ -61,81 +61,81 @@ export class LoginForm extends Base<HTMLFormElement> {
    */
 
   private _realtimeValidation(): void {
-    const [usernameInput, passwordInput] = this._targetInputs();
+    const [emailInput, passwordInput] = this._targetInputs();
 
     const validate = () => {
       this._validateInputsValues(
-        usernameInput,
+        emailInput,
         passwordInput,
-        usernameInput.value,
+        emailInput.value,
         passwordInput.value,
       );
     };
 
-    usernameInput.addEventListener("input", validate);
+    emailInput.addEventListener("input", validate);
     passwordInput.addEventListener("input", validate);
   }
 
   /**
    * @desc get login inputs
-   * @returns inputs [usernameInput, passwordInput]: HTMLInputElement[]
+   * @returns inputs [emailInput, passwordInput]: HTMLInputElement[]
    */
 
   private _targetInputs(): [HTMLInputElement, HTMLInputElement] {
-    const usernameInput = this.element.querySelector(
-      "#username",
+    const emailInput = this.element.querySelector(
+      "#email",
     )! as HTMLInputElement;
     const passwordInput = this.element.querySelector(
       "#password",
     )! as HTMLInputElement;
 
-    return [usernameInput, passwordInput];
+    return [emailInput, passwordInput];
   }
 
   /**
    * @desc get login inputs values
-   * @param1 usernameInput: HTMLInputElement
+   * @param1 emailInput: HTMLInputElement
    * @param2 passwordInput: HTMLInputElement
-   * @returns [username, password]: string[]
+   * @returns [email, password]: string[]
    */
 
   private _getInputValues(
-    usernameInput: HTMLInputElement,
+    emailInput: HTMLInputElement,
     passwordInput: HTMLInputElement,
   ): string[] {
-    const username = usernameInput.value;
+    const email = emailInput.value;
     const password = passwordInput.value;
 
-    return [username, password];
+    return [email, password];
   }
 
   /**
    * @desc make validation
-   * @param1 usernameInput: HTMLInputElement
+   * @param1 emailInput: HTMLInputElement
    * @param2 passwordInput: HTMLInputElement
-   * @param3 usernameValue :string
+   * @param3 emailValue :string
    * @param4 passwordValue :string
    * @returns true ? inputs is valid : inputs not valid show error message
    */
 
   private _validateInputsValues(
-    usernameInput: HTMLInputElement,
+    emailInput: HTMLInputElement,
     passwordInput: HTMLInputElement,
-    usernameValue: string,
+    emailValue: string,
     passwordValue: string,
   ) {
-    const [usernameInputRule, passwordInputRule] = assignLoginValidateInputs(
-      usernameValue,
+    const [emailInputRule, passwordInputRule] = assignLoginValidateInputs(
+      emailValue,
       passwordValue,
     );
 
-    const usernameErrorMsg = handleValidationErrors(usernameInputRule);
+    const emailErrorMsg = handleValidationErrors(emailInputRule);
     const passwordErrorMsg = handleValidationErrors(passwordInputRule);
 
-    if (usernameErrorMsg) {
-      this._showFieldError(usernameInput, usernameErrorMsg);
+    if (emailErrorMsg) {
+      this._showFieldError(emailInput, emailErrorMsg);
     } else {
-      this._clearFieldError(usernameInput);
+      this._clearFieldError(emailInput);
     }
 
     if (passwordErrorMsg) {
@@ -144,7 +144,7 @@ export class LoginForm extends Base<HTMLFormElement> {
       this._clearFieldError(passwordInput);
     }
 
-    return !usernameErrorMsg && !passwordErrorMsg;
+    return !emailErrorMsg && !passwordErrorMsg;
   }
 
   /**
@@ -152,9 +152,9 @@ export class LoginForm extends Base<HTMLFormElement> {
    * */
 
   private _renderErrors() {
-    const [usernameInput, passwordInput] = this._targetInputs();
+    const [emailInput, passwordInput] = this._targetInputs();
 
-    usernameInput.insertAdjacentElement("afterend", this._createErrorMessage());
+    emailInput.insertAdjacentElement("afterend", this._createErrorMessage());
 
     passwordInput.insertAdjacentElement("afterend", this._createErrorMessage());
   }
@@ -197,15 +197,15 @@ export class LoginForm extends Base<HTMLFormElement> {
 
   /**
    * @desc clear inputs values
-   * @param1 usernameInput: HTMLInputElement
+   * @param1 emailInput: HTMLInputElement
    * @param2 passwordInput: HTMLInputElement
    */
 
   private _clearInputsValues(
-    usernameInput: HTMLInputElement,
+    emailInput: HTMLInputElement,
     passwordInput: HTMLInputElement,
   ) {
-    usernameInput.value = "";
+    emailInput.value = "";
     passwordInput.value = "";
   }
 

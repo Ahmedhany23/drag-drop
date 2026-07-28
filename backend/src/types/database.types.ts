@@ -37,7 +37,45 @@ export type Database = {
           {
             foreignKeyName: "lists_user_id_fkey"
             columns: ["user_id"]
-            isOneToOne: true
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      password_reset_otps: {
+        Row: {
+          attempts: number
+          consumed: boolean
+          created_at: string
+          expires_at: string
+          id: number
+          otp_hash: string
+          user_id: number
+        }
+        Insert: {
+          attempts?: number
+          consumed?: boolean
+          created_at?: string
+          expires_at: string
+          id?: number
+          otp_hash: string
+          user_id: number
+        }
+        Update: {
+          attempts?: number
+          consumed?: boolean
+          created_at?: string
+          expires_at?: string
+          id?: number
+          otp_hash?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "password_reset_otps_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
             referencedRelation: "users"
             referencedColumns: ["id"]
           },
@@ -117,24 +155,24 @@ export type Database = {
       users: {
         Row: {
           created_at: string
+          email: string
           id: number
           password: string
           updated_at: string | null
-          username: string
         }
         Insert: {
           created_at?: string
+          email: string
           id?: number
           password: string
           updated_at?: string | null
-          username: string
         }
         Update: {
           created_at?: string
+          email?: string
           id?: number
           password?: string
           updated_at?: string | null
-          username?: string
         }
         Relationships: []
       }

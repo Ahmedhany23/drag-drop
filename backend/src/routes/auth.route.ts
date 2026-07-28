@@ -5,6 +5,9 @@ import {
   logout,
   refreshToken,
   registerUser,
+  requestPasswordReset,
+  resetPassword,
+  verifyResetOtp,
 } from "../controllers/auth.controller";
 import { verifyToken } from "../middleware/auth.middleware";
 
@@ -26,5 +29,13 @@ router.post("/refresh", refreshToken);
 // GET /api/auth/me
 router.get("/me", verifyToken, getUser);
 
+// POST /api/auth/forgot-password
+router.post("/forgot-password", requestPasswordReset);
+
+// POST /api/auth/verify-reset-otp
+router.post("/verify-reset-otp", verifyResetOtp);
+
+// POST /api/auth/reset-password
+router.post("/reset-password", resetPassword);
 
 export default router;

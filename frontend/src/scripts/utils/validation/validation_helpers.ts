@@ -48,18 +48,18 @@ export const assignProjectValidateInputs = (
 
 /**
  * @desc assign pattern validation in inputs
- * @param1 usernameValue :string
+ * @param1 emailValue :string
  * @param2 passwordValue :string
- * @returns [usernameInputRule, passwordInputRule]: validation[]
+ * @returns [emailInputRule, passwordInputRule]: validation[]
  */
 
 export const assignLoginValidateInputs = (
-  usernameValue: string,
+  emailValue: string,
   passwordValue: string,
 ) => {
-  const usernameInputRule: validation = {
-    type: "Username",
-    value: usernameValue,
+  const emailInputRule: validation = {
+    type: "Email",
+    value: emailValue,
     required: true,
     minLength: 2,
     maxLength: 50,
@@ -72,22 +72,22 @@ export const assignLoginValidateInputs = (
     maxLength: 50,
     pattern: "^[A-Z](?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{7,}$", //  at least one letter and one number , and first letter must be a capital
   };
-  return [usernameInputRule, passwordInputRule];
+  return [emailInputRule, passwordInputRule];
 };
 /**
  * @desc assign pattern validation in inputs
- * @param1 usernameValue :string
+ * @param1 emailValue :string
  * @param2 passwordValue :string
- * @returns [usernameInputRule, passwordInputRule]: validation[]
+ * @returns [emailInputRule, passwordInputRule]: validation[]
  */
 
 export const assignRegisterValidateInputs = (
-  usernameValue: string,
+  emailValue: string,
   passwordValue: string,
 ) => {
-  const usernameInputRule: validation = {
-    type: "Username",
-    value: usernameValue,
+  const emailInputRule: validation = {
+    type: "Email",
+    value: emailValue,
     required: true,
     minLength: 2,
     maxLength: 50,
@@ -100,7 +100,7 @@ export const assignRegisterValidateInputs = (
     maxLength: 50,
     pattern: "^[A-Z](?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{7,}$", //  at least one letter and one number , and first letter must be a capital
   };
-  return [usernameInputRule, passwordInputRule];
+  return [emailInputRule, passwordInputRule];
 };
 
 /**
