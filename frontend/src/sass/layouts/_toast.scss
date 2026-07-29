@@ -1,10 +1,6 @@
-$toast-success: #22c55e;
-$toast-error: #ef4444;
-$toast-warning: #f59e0b;
-$toast-info: #3b82f6;
+@use "../vars/colors" as *;
+@use "../vars/radius" as *;
 
-$toast-bg: #1f2937;
-$toast-text: #f9fafb;
 
 .toast-container {
   position: fixed;

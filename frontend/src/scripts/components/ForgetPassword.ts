@@ -155,7 +155,7 @@ export class ForgotPasswordForm extends Base<HTMLDivElement> {
     }
   }
 
-  // ---------- validation ----------
+  // validation
 
   private _validateEmail(input: HTMLInputElement, value: string): boolean {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

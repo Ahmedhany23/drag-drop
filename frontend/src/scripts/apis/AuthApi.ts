@@ -37,10 +37,7 @@ class AuthApi {
     return data;
   }
 
-  public async login(
-    email: string,
-    password: string,
-  ): Promise<ILoginResponse> {
+  public async login(email: string, password: string): Promise<ILoginResponse> {
     const res = await apiFetch(`/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -142,6 +139,44 @@ class AuthApi {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message);
+  }
+
+  public async updateProfilePicture(file: File): Promise<{ user: IUser }> {
+    const formData = new FormData();
+    formData.append("profilePicture", file);
+
+    const res = await apiFetch("/auth/profile-picture", {
+      method: "PUT",
+      body: formData,
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(
+        data.message || `Upload failed with status ${res.status}`,
+      );
+    }
+
+    return data;
+  }
+
+  public async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+
+    const res = await apiFetch("/auth/change-password", {
+      method: "PUT",
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(
+        data.message || `Upload failed with status ${res.status}`,
+      );
+    }
+
+    return data;
   }
 }
 

@@ -1,0 +1,99 @@
+@use "../vars/colors" as *;
+@use "../vars/radius" as *;
+
+.dropdown {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+.avatar-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.avatar,
+.avatar-preview {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.avatar-preview {
+  width: 72px;
+  height: 72px;
+}
+
+.dropdown-content {
+  position: absolute;
+  right: 0;
+  top: 60px;
+
+  width: 280px;
+  padding: 1rem;
+
+  border-radius: 12px;
+  background: $bg-main-c;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.email {
+  word-break: break-word;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.profile-btn,
+.theme-toggle-btn,
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.profile-btn:hover,
+.theme-toggle-btn:hover {
+  background-color: $bg-main-c;
+}
+
+.theme-toggle-btn {
+  border: 1px solid #fff;
+  width: fit-content;
+
+  &:hover {
+    background-color: $bg-second-c;
+  }
+}
+
+.logout-btn {
+  color: #ef4444;
+  border-color: #ef4444;
+
+  &:hover {
+    background-color: $bg-second-c;
+  }
+}

@@ -1,0 +1,41 @@
+@use "../vars/colors" as *;
+@use "../vars/radius" as *;
+
+.profile-profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
+  .profile-picture-form {
+    width: 350px;
+    padding: 1.5rem;
+    background: $bg-main-c;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .form-header {
+    text-align: center;
+  }
+
+  .image-preview {
+    display: flex;
+    justify-content: center;
+  }
+
+  .profile-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid $bg-main-c;
+  }
+
+  #profile-image {
+    cursor: pointer;
+  }
+}

@@ -27,6 +27,15 @@ const OTP_RESEND_COOLDOWN_SECONDS = 30;
 const MAX_OTP_ATTEMPTS = 5;
 const RESET_TOKEN_EXPIRY = "10m";
 
+const AVATAR_BUCKET = "avatars";
+
+const extractStoragePathFromUrl = (url: string): string | null => {
+  const marker = `/${AVATAR_BUCKET}/`;
+  const idx = url.indexOf(marker);
+  if (idx === -1) return null;
+  return url.slice(idx + marker.length);
+};
+
 export const registerUser = async (
   req: Request,
   res: Response,
@@ -310,7 +319,7 @@ export const getUser = async (
 
     const { data: user } = await supabase
       .from("users")
-      .select("id, email, created_at, updated_at")
+      .select("id, email, profile_pic, created_at, updated_at")
       .eq("id", userId)
       .maybeSingle();
 
@@ -619,6 +628,171 @@ export const resetPassword = async (
     return;
   } catch (error) {
     console.error("Error resetting password:", error);
+    res.status(500).json({ message: "Internal server error" });
+    return;
+  }
+};
+
+export const updateProfilePicture = async (
+  req: AuthRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const userId = req.user?.userId;
+
+    if (!userId) {
+      res.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+
+    const file = req.file;
+
+    if (!file) {
+      res.status(400).json({ message: "Please provide an image file" });
+      return;
+    }
+
+    const { data: existingUser, error: findError } = await supabase
+      .from("users")
+      .select("profile_pic")
+      .eq("id", userId)
+      .maybeSingle();
+
+    if (findError) {
+      console.error("Error finding user:", findError);
+      res.status(500).json({ message: "Internal server error" });
+      return;
+    }
+
+    const fileExt = file.originalname.split(".").pop();
+    const filePath = `${userId}/${crypto.randomUUID()}.${fileExt}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from(AVATAR_BUCKET)
+      .upload(filePath, file.buffer, {
+        contentType: file.mimetype,
+        upsert: true,
+      });
+
+    if (uploadError) {
+      console.error("Error uploading file:", uploadError);
+      res.status(500).json({ message: "Internal server error" });
+      return;
+    }
+
+    const {
+      data: { publicUrl },
+    } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(filePath);
+
+    const { data: updatedUser, error: updateError } = await supabase
+      .from("users")
+      .update({ profile_pic: publicUrl })
+      .eq("id", userId)
+      .select("id, email, profile_pic, created_at, updated_at")
+      .maybeSingle();
+
+    if (updateError) {
+      console.error("Error updating user:", updateError);
+      res.status(500).json({ message: "Internal server error" });
+      return;
+    }
+
+    // best-effort cleanup of the old file
+    if (existingUser?.profile_pic) {
+      const oldPath = extractStoragePathFromUrl(existingUser.profile_pic);
+      if (oldPath) {
+        await supabase.storage.from(AVATAR_BUCKET).remove([oldPath]);
+      }
+    }
+
+    res
+      .status(200)
+      .json({ message: "Profile picture updated", user: updatedUser });
+    return;
+  } catch (error) {
+    console.error("Error updating profile picture:", error);
+    res.status(500).json({ message: "Internal server error" });
+    return;
+  }
+};
+
+export const changePassword = async (
+  req: AuthRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const userId = req.user?.userId;
+
+    if (!userId) {
+      res.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      res.status(400).json({ message: "Please provide old and new passwords" });
+      return;
+    }
+
+    const { data: user, error: findError } = await supabase
+      .from("users")
+      .select("password")
+      .eq("id", userId)
+      .maybeSingle();
+
+    if (findError) {
+      console.error("Error finding user:", findError);
+      res.status(500).json({ message: "Internal server error" });
+      return;
+    }
+
+    if (!user) {
+      res.status(404).json({ message: "User not found" });
+      return;
+    }
+
+    const isPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
+
+    if (!isPasswordValid) {
+      res.status(401).json({ message: "Invalid old password" });
+      return;
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    const { error: updateError } = await supabase
+      .from("users")
+      .update({ password: hashedPassword })
+      .eq("id", userId);
+
+    if (updateError) {
+      console.error("Error updating user:", updateError);
+      res.status(500).json({ message: "Internal server error" });
+      return;
+    }
+
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: isProduction,
+    });
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: isProduction,
+    });
+
+    // force re-login everywhere and clean up refresh tokens
+    await supabase.from("refresh_tokens").delete().eq("user_id", userId);
+
+    res.status(200).json({ message: "Password changed successfully" });
+    return;
+  } catch (error) {
+    console.error("Error changing password:", error);
     res.status(500).json({ message: "Internal server error" });
     return;
   }

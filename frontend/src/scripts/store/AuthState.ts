@@ -2,7 +2,8 @@ import { authApi } from "../apis/AuthApi.js";
 import { AuthListenerType } from "./AuthListenerType";
 
 export interface IUser {
-  username: string;
+  email: string;
+  profile_pic: string;
 }
 
 export interface IUserResponse {
@@ -17,7 +18,9 @@ class AuthState {
   private _user: IUser | null = null;
   private _listeners: AuthListenerType[] = [];
 
-  constructor() {}
+  constructor() {
+    console.log(this._user);
+  }
 
   /**
    * @desc create singleton instance
@@ -130,6 +133,14 @@ class AuthState {
   }
 
   /**
+   * @desc get current user
+   */
+
+  public getUserInfo(): IUser | null {
+    return this._user;
+  }
+
+  /**
    * @desc reset password
    * @param email : string
    */
@@ -169,6 +180,46 @@ class AuthState {
       console.error(err);
       throw err;
     }
+  }
+
+  /**
+   * @desc update profile picture
+   * @param file : File
+   */
+
+  public async updateProfilePicture(file: File): Promise<IUser> {
+    try {
+      const response = await authApi.updateProfilePicture(file);
+
+      this._user = response.user;
+      this._runListeners();
+
+      return this._user;
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  }
+  /**
+   * @desc change password
+   * @param currentPassword : string
+   * @param newPassword : string
+   */
+
+  public async changePassword(
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<void> {
+    try {
+      await authApi.changePassword(currentPassword, newPassword);
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  }
+
+  public getCurrentUser(): IUser | null {
+    return this._user;
   }
 
   /**

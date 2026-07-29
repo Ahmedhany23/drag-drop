@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  changePassword,
   getUser,
   loginUser,
   logout,
@@ -7,9 +8,11 @@ import {
   registerUser,
   requestPasswordReset,
   resetPassword,
+  updateProfilePicture,
   verifyResetOtp,
 } from "../controllers/auth.controller";
 import { verifyToken } from "../middleware/auth.middleware";
+import upload from "../middleware/upload.middleware";
 
 const router = express.Router();
 
@@ -37,5 +40,18 @@ router.post("/verify-reset-otp", verifyResetOtp);
 
 // POST /api/auth/reset-password
 router.post("/reset-password", resetPassword);
+
+// PUT /api/auth/update-profile-picture
+router.put(
+  "/profile-picture",
+  verifyToken,
+  upload.single("profilePicture"),
+  updateProfilePicture,
+);
+
+// PUT /api/auth/change-password
+router.put("/change-password", verifyToken, changePassword);
+
+
 
 export default router;
