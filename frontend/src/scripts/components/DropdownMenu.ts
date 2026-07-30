@@ -13,6 +13,10 @@ export class DropdownMenu extends Base<HTMLDivElement> {
 
     this._renderUserInfo();
     this._configure();
+
+    authState.pushListener(() => {
+      this._renderUserInfo();
+    });
   }
 
   private _configure(): void {
@@ -26,9 +30,7 @@ export class DropdownMenu extends Base<HTMLDivElement> {
   }
 
   private _avatarBtn(): HTMLButtonElement {
-    return this.element.querySelector(
-      ".avatar-btn",
-    ) as HTMLButtonElement;
+    return this.element.querySelector(".avatar-btn") as HTMLButtonElement;
   }
 
   private _avatar(): HTMLImageElement {
@@ -36,15 +38,11 @@ export class DropdownMenu extends Base<HTMLDivElement> {
   }
 
   private _avatarPreview(): HTMLImageElement {
-    return this.element.querySelector(
-      ".avatar-preview",
-    ) as HTMLImageElement;
+    return this.element.querySelector(".avatar-preview") as HTMLImageElement;
   }
 
   private _dropdownContent(): HTMLDivElement {
-    return this.element.querySelector(
-      ".dropdown-content",
-    ) as HTMLDivElement;
+    return this.element.querySelector(".dropdown-content") as HTMLDivElement;
   }
 
   private _email(): HTMLParagraphElement {
@@ -52,20 +50,17 @@ export class DropdownMenu extends Base<HTMLDivElement> {
   }
 
   private _logoutBtn(): HTMLButtonElement {
-    return this.element.querySelector(
-      ".logout-btn",
-    ) as HTMLButtonElement;
+    return this.element.querySelector(".logout-btn") as HTMLButtonElement;
   }
 
   private _profileBtn(): HTMLButtonElement {
-    return this.element.querySelector(
-      ".profile-btn",
-    ) as HTMLButtonElement;
+    return this.element.querySelector(".profile-btn") as HTMLButtonElement;
   }
 
-  private async _renderUserInfo(): Promise<void> {
-    const user = await authState.getUser();
+  private _renderUserInfo(): void {
+    const user = authState.getCurrentUser();
 
+  
     this._email().textContent = user?.email ?? "";
 
     const avatar = user?.profile_pic || DEFAULT_AVATAR;

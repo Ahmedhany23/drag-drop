@@ -2,12 +2,13 @@ import { autoBind } from "../decorators/autoBind.js";
 import { ProjectRules } from "../store/ProjectRules.js";
 import { projectState } from "../store/ProjectState.js";
 import { Base } from "./Base.js";
+import { popup } from "./Popup.js";
 
 export class Project extends Base<HTMLDivElement> {
   private _project: ProjectRules;
 
   constructor(projectsListId: string, project: ProjectRules) {
-    super("project-item", projectsListId, "beforeend", project.id);
+    super("project-item", projectsListId, "beforeend", project.id.toString());
 
     this._project = project;
 
@@ -52,8 +53,16 @@ export class Project extends Base<HTMLDivElement> {
    */
 
   @autoBind
-  private _handleDeleteProject(): void {
-    if (confirm("Are you sure you want to delete this project?")) {
+  private async _handleDeleteProject(): Promise<void> {
+    const confirmed = await popup.confirm({
+      title: "Delete project",
+      message: `Delete "${this._project.title}"?`,
+      confirmText: "Delete",
+      cancelText: "Cancel",
+      danger: true,
+    });
+
+    if (confirmed) {
       projectState.deleteProject(this._project.id);
     }
   }
@@ -74,14 +83,30 @@ export class Project extends Base<HTMLDivElement> {
    */
 
   @autoBind
-  private _handleEditProject(): void {
-    const title = prompt("Enter new project name", this._project.title) as string;
-    const desc = prompt("Enter new project description", this._project.desc) as string;
+  private async _handleEditProject(): Promise<void> {
+    const values = await popup.form({
+      title: "Edit project",
+      fields: [
+        {
+          name: "title",
+          label: "Project name",
+          value: this._project.title,
+          requiredMessage: "Project name can't be empty",
+        },
+        {
+          name: "desc",
+          label: "Description",
+          value: this._project.desc,
+          requiredMessage: "Project description can't be empty",
+        },
+      ],
+      submitText: "Save",
+      cancelText: "Cancel",
+    });
 
-    if (!title) alert("project name can't be empty");
-    if (!desc) alert("project description can't be empty");
+    if (!values) return;
 
-    const value=  { title, desc }
+    const value = { title: values.title, desc: values.desc };
 
     projectState.editProject(this._project.id, value);
   }
@@ -93,7 +118,7 @@ export class Project extends Base<HTMLDivElement> {
 
   @autoBind
   private _handleDragStart(event: DragEvent): void {
-    event.dataTransfer!.setData("text/plain", this._project.id);
+    event.dataTransfer!.setData("text/plain", this._project.id.toString());
     event.dataTransfer!.effectAllowed = "move";
   }
 

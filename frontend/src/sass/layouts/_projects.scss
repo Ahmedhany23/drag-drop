@@ -8,6 +8,19 @@
     min-width: 230px;
     text-align: center;
     margin: 10px;
+    border: 1px solid transparent;
+    border-radius: $small-r;
+    transition:
+      background-color 0.2s ease-out,
+      border-color 0.2s ease-out,
+      transform 0.2s ease-out;
+
+    &.drop-target {
+      background-color: rgba(59, 130, 246, 0.1);
+      border-color: $toast-info;
+      transform: translateY(-2px);
+    }
+
     .title-header {
       background-color: $bg-main-c;
       border-radius: $small-r;

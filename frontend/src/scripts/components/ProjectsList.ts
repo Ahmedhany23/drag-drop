@@ -5,8 +5,11 @@ import { projectState } from "../store/ProjectState.js";
 import { Ilist } from "../utils/list.types.js";
 import { Base } from "./Base.js";
 import { Project } from "./Project.js";
+import { popup } from "./Popup.js";
 
 export class ProjectsList extends Base<HTMLDivElement> {
+
+
   constructor(private _list: Ilist) {
     super("project-list", "projects", "beforeend", `${_list.id}-projects`);
 
@@ -16,7 +19,7 @@ export class ProjectsList extends Base<HTMLDivElement> {
 
     this._editList();
 
-    projectState.pushListener((projects: ProjectRules[]) => {
+   projectState.pushListener((projects: ProjectRules[]) => {
       this._showProjectInDom(projects);
     });
 
@@ -54,8 +57,16 @@ export class ProjectsList extends Base<HTMLDivElement> {
    */
 
   @autoBind
-  private _handleDeleteList(): void {
-    if (confirm("Are you sure you want to delete this list?")) {
+  private async _handleDeleteList(): Promise<void> {
+    const confirmed = await popup.confirm({
+      title: "Delete list",
+      message: `Delete "${this._list.title}" and its projects?`,
+      confirmText: "Delete",
+      cancelText: "Cancel",
+      danger: true,
+    });
+
+    if (confirmed) {
       projectState.deleteList(this._list.id);
     }
   }
@@ -76,12 +87,24 @@ export class ProjectsList extends Base<HTMLDivElement> {
    */
 
   @autoBind
-  private _handleEditList(): void {
-    const title = prompt("Enter new list name", this._list.title);
+  private async _handleEditList(): Promise<void> {
+    const values = await popup.form({
+      title: "Edit list",
+      fields: [
+        {
+          name: "title",
+          label: "List name",
+          value: this._list.title,
+          requiredMessage: "List name can't be empty",
+        },
+      ],
+      submitText: "Save",
+      cancelText: "Cancel",
+    });
 
-    if (!title) alert("list name can't be empty");
+    if (!values) return;
 
-    projectState.editList(this._list.id, title!);
+    projectState.editList(this._list.id, values.title);
   }
 
   /**
@@ -126,19 +149,46 @@ export class ProjectsList extends Base<HTMLDivElement> {
 
   private _runDragging(): void {
     this.element.addEventListener("dragover", this._handleDragOver);
+    this.element.addEventListener("dragenter", this._handleDragEnter);
+    this.element.addEventListener("dragleave", this._handleDragLeave);
     this.element.addEventListener("drop", this._handleDrop);
   }
 
   @autoBind
   private _handleDragOver(event: DragEvent): void {
     event.preventDefault();
+    event.dataTransfer!.dropEffect = "move";
   }
 
   @autoBind
   private async _handleDrop(event: DragEvent): Promise<void> {
+    event.preventDefault();
+    this._clearDropHighlight();
+
     const projectId = event.dataTransfer!.getData("text/plain");
     const newListId = this._list.id;
 
     await projectState.changeProjectStatus(+projectId, newListId);
   }
+
+  @autoBind
+  private _handleDragEnter(event: DragEvent): void {
+    event.preventDefault();
+    this.element.classList.add("drop-target");
+  }
+
+  @autoBind
+  private _handleDragLeave(): void {
+
+
+    this._clearDropHighlight();
+
+  }
+
+  private _clearDropHighlight(): void {
+
+    this.element.classList.remove("drop-target");
+  }
+
+
 }

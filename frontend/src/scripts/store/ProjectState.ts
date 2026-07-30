@@ -1,5 +1,6 @@
 import { listApi } from "../apis/ListApi.js";
 import { projectApi } from "../apis/ProjectApi.js";
+import { popup } from "../components/Popup.js";
 import { Ilist } from "../utils/list.types.js";
 import { authState } from "./AuthState.js";
 import { ListListnertype } from "./ListListnerType.js";
@@ -43,6 +44,10 @@ class ProjectState {
 
   public getLists(): Ilist[] {
     return this._lists;
+  }
+
+  public getProjects(): ProjectRules[] {
+    return [...this._projects];
   }
 
   /**
@@ -92,6 +97,7 @@ class ProjectState {
       this._lists.push(new ListModel(list.id, list.title));
 
       this._runListListners();
+      this._runListners();
     } catch (error) {
       console.error("Error creating list:", error);
     }
@@ -133,6 +139,7 @@ class ProjectState {
       );
 
       this._runListListners();
+      this._runListners();
     } catch (error) {
       console.error("Error editing list:", error);
     }
@@ -148,17 +155,8 @@ class ProjectState {
     desc: string,
     listId?: Ilist["id"],
   ): Promise<void> {
-    // target poup
-    const popupContainer = document.getElementById(
-      "popup_container",
-    )! as HTMLDivElement;
-    const descPopup = document.querySelector(
-      ".desc_popup",
-    )! as HTMLParagraphElement;
-
     if (!this._lists.length) {
-      popupContainer.classList.add("visible_popup");
-      descPopup.textContent = "create a list first";
+      popup.alert("Please create a list first");
       return;
     }
 
@@ -230,7 +228,6 @@ class ProjectState {
     projectId: number,
     newListId: Ilist["id"],
   ): Promise<void> {
-    console.log(projectId, newListId);
     const project = this._projects.find((project) => project.id === +projectId);
 
     if (!project || project.listId === newListId) return;

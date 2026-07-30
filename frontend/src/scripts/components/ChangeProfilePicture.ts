@@ -8,12 +8,17 @@ const DEFAULT_AVATAR =
 
 export class ChangeProfilePicture extends Base<HTMLDivElement> {
   private _selectedFile: File | null = null;
+  private _previewUrl: string | null = null;
 
   constructor() {
     super("profile-picture-form", "app", "afterbegin", "form");
 
     this._renderUserInfo();
     this._bindEvents();
+
+    authState.pushListener(() => {
+      this._renderUserInfo();
+    });
   }
 
   private _profilePreview(): HTMLImageElement {
@@ -31,6 +36,8 @@ export class ChangeProfilePicture extends Base<HTMLDivElement> {
   }
 
   private _renderUserInfo(): void {
+    if (this._previewUrl) return;
+
     this._profilePreview().src =
       authState.getUserInfo()?.profile_pic || DEFAULT_AVATAR;
   }
@@ -45,8 +52,11 @@ export class ChangeProfilePicture extends Base<HTMLDivElement> {
     const file = this._fileInput().files?.[0];
     if (!file) return;
 
+    if (this._previewUrl) URL.revokeObjectURL(this._previewUrl);
+
     this._selectedFile = file;
-    this._profilePreview().src = URL.createObjectURL(file);
+    this._previewUrl = URL.createObjectURL(file);
+    this._profilePreview().src = this._previewUrl;
   }
 
   @autoBind
@@ -56,9 +66,17 @@ export class ChangeProfilePicture extends Base<HTMLDivElement> {
     if (!this._selectedFile) return;
 
     try {
-      await authState.updateProfilePicture(this._selectedFile);
+      const user = await authState.updateProfilePicture(this._selectedFile);
 
-      // show a toast here, you already have a toast template
+      this._selectedFile = null;
+      this._fileInput().value = "";
+
+      if (this._previewUrl) {
+        URL.revokeObjectURL(this._previewUrl);
+        this._previewUrl = null;
+      }
+
+      this._profilePreview().src = user.profile_pic || DEFAULT_AVATAR;
       toast.success("Profile picture updated");
     } catch (err) {
       console.error(err);

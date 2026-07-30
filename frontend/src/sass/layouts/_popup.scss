@@ -44,8 +44,71 @@
       .desc_popup {
         font-size: 14px;
         width: 100%;
-        color: $error-c;
+        color: $text-second-c;
       }
+
+      .popup_form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .popup_field {
+        display: grid;
+        gap: 6px;
+        color: $text-second-c;
+        font-size: 13px;
+        text-transform: capitalize;
+
+        input {
+          border: 1px solid $border-c;
+          border-radius: $small-r;
+          padding: 9px 10px;
+          outline-width: 0;
+          background-color: $button-c;
+
+          &:focus {
+            border-color: $toast-info;
+          }
+        }
+      }
+
+      .popup_error {
+        min-height: 16px;
+        color: $error-c;
+        font-size: 12px;
+      }
+    }
+
+    .popup_actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .popup_button {
+      border: 1px solid $border-c;
+      border-radius: $small-r;
+      cursor: pointer;
+      padding: 8px 12px;
+      text-transform: capitalize;
+    }
+
+    .popup_primary {
+      background-color: $toast-info;
+      border-color: $toast-info;
+      color: $toast-text;
+    }
+
+    .popup_secondary {
+      background-color: $button-c;
+      color: $text-main-c;
+    }
+
+    .popup_danger {
+      background-color: $error-c;
+      border-color: $error-c;
+      color: $toast-text;
     }
   }
 }
