@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" fill="none">
+  <defs>
+    <linearGradient id="canvas" x1="80" y1="80" x2="1500" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fafaff"/>
+      <stop offset=".52" stop-color="#f3f5fb"/>
+      <stop offset="1" stop-color="#eef4f8"/>
+    </linearGradient>
+    <radialGradient id="wash-one" cx="0" cy="0" r="1" gradientTransform="matrix(640 420 -350 534 250 80)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dcd7ff" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#e7e4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wash-two" cx="0" cy="0" r="1" gradientTransform="matrix(-650 -420 400 -620 1500 1160)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ccebe4" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#d9f0eb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#8584ad" fill-opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#canvas)" d="M0 0h1600v1200H0z"/>
+  <path fill="url(#wash-one)" d="M0 0h1600v1200H0z"/>
+  <path fill="url(#wash-two)" d="M0 0h1600v1200H0z"/>
+  <path fill="url(#dots)" d="M0 0h1600v1200H0z"/>
+</svg>

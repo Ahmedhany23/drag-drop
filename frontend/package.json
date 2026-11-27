@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "serve": "lite-server --baseDir=dist",
+    "serve": "lite-server --baseDir=.",
     "ts": "tsc --watch",
     "sass": "sass --watch src/sass/main.scss dist/main.css",
     "sass:build": "sass src/sass/main.scss dist/main.css",

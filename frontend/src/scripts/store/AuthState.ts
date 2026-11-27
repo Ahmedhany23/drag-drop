@@ -17,6 +17,7 @@ class AuthState {
   private _token: string | null = null;
   private _user: IUser | null = null;
   private _listeners: AuthListenerType[] = [];
+  private _demoMode = false;
 
   constructor() {
     console.log(this._user);
@@ -74,13 +75,25 @@ class AuthState {
 
   public async logout(): Promise<void> {
     try {
-      await authApi.logout();
+      if (!this._demoMode) await authApi.logout();
     } catch (err) {
       console.error(err);
     } finally {
       this._token = null;
+      this._user = null;
       this._runListeners();
     }
+  }
+
+  public setDemoUser(): void {
+    this._demoMode = true;
+    this._token = "demo-token";
+    this._user = {
+      email: "alex.morgan@example.com",
+      profile_pic:
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' rx='48' fill='%23eadfff'/%3E%3Ctext x='48' y='56' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='700' fill='%235447a6'%3EAM%3C/text%3E%3C/svg%3E",
+    };
+    this._runListeners();
   }
 
   /**

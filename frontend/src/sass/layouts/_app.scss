@@ -1,3 +1,5 @@
+@use "../vars/colors" as *;
+
 #app {
   display: flex;
   justify-content: space-between;
@@ -8,7 +10,47 @@
   width: 100%;
   height: 100%;
   overflow: auto;
-  background-image: url(./images/background.jpg);
+  background-image: url(../images/background.svg);
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.page-header {
+  padding: 18px 30px 14px;
+  background: #fff;
+  border-bottom: 1px solid $border-c;
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  p {
+    color: $text-second-c;
+    font-size: 13px;
+  }
+}
+
+#app.board-app {
+  height: auto;
+  min-height: calc(100vh - 80px);
+  align-content: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 24px;
+  background-color: $bg-main-c;
+}
+
+.projects-wrapper .projects-list {
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 700px) {
+  .page-header { padding: 16px 18px 12px; }
+
+  #app.board-app {
+    justify-content: center;
+    padding: 18px;
+  }
 }

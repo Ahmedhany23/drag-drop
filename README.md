@@ -23,7 +23,7 @@ A full-stack task board for organizing projects into custom lists and moving wor
 
 ## Screenshots
 
-Sample task-board UI with dummy tasks across three workflow stages:
+Screenshot of the existing TypeScript board components, populated with local sample data:
 
 ![Task board with sample tasks in To do, In progress, and Done](frontend/docs/screenshots/board.png)
 
@@ -50,6 +50,17 @@ backend/
 ```
 
 ## Getting started
+
+### Preview the frontend without backend credentials
+
+The board has an offline preview mode that uses the same components and Sass styles as the application. From the `frontend` directory, install dependencies and start the frontend:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000/dashboard.html?demo=1`. The sample lists and projects are held in memory, so no Supabase, EmailJS, or backend configuration is needed. Changes made in preview mode reset when the page reloads.
 
 ### Prerequisites
 
@@ -98,7 +109,7 @@ The frontend development script also starts a static server and TypeScript/Sass 
 npm run dev
 ```
 
-The frontend package serves generated files from `frontend/dist`, but the HTML pages and component templates referenced by the TypeScript app are not present in the tracked repository. The screenshot above is a visual preview using dummy data; it is not a live, backend-connected view. The frontend API URL and backend CORS origin are currently configured for local development.
+The frontend includes `dashboard.html` and the component templates required by the board. The screenshot above shows its offline preview mode. The frontend API URL and backend CORS origin are currently configured for local development.
 
 ## API overview
 

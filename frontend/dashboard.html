@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drag and Drop Project Manager</title>
+    <link rel="stylesheet" href="./dist/main.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Drag and Drop Project Manager</h1>
+      <p>Organize your projects into lists and drag them between stages.</p>
+    </header>
+    <main id="app" class="board-app"></main>
+
+    <template id="add-list">
+      <form>
+        <h2>Create a list</h2>
+        <div class="form-control">
+          <label for="list-title">List title</label>
+          <input id="list-title" type="text" placeholder="e.g. To do" />
+        </div>
+        <button type="submit">Add list</button>
+      </form>
+    </template>
+
+    <template id="fields">
+      <form>
+        <h2>Add a project</h2>
+        <div class="form-control">
+          <label for="project-title">Project title</label>
+          <input id="project-title" type="text" placeholder="Project title" />
+        </div>
+        <div class="form-control">
+          <label for="project-desc">Description</label>
+          <input id="project-desc" type="text" placeholder="Short description" />
+        </div>
+        <div class="form-control">
+          <label for="select-list">List</label>
+          <select id="select-list"></select>
+        </div>
+        <button type="submit">Add project</button>
+      </form>
+    </template>
+
+    <template id="project-lists"><div class="projects-wrapper"></div></template>
+
+    <template id="project-list">
+      <section class="projects">
+        <header class="title-header">
+          <h2 class="title"></h2>
+          <div class="project_icons">
+            <button class="edit" type="button" aria-label="Edit list" title="Edit list">✎</button>
+            <button class="delete" type="button" aria-label="Delete list" title="Delete list">×</button>
+          </div>
+        </header>
+        <div class="projects-list"></div>
+      </section>
+    </template>
+
+    <template id="project-item">
+      <li class="project" draggable="true">
+        <h3 class="project_title"></h3>
+        <p class="project_desc"></p>
+        <div class="project_icons">
+          <button class="edit" type="button" aria-label="Edit project" title="Edit project">Edit</button>
+          <button class="delete" type="button" aria-label="Delete project" title="Delete project">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="dropdown-menu">
+      <div class="dropdown">
+        <button class="avatar-btn" type="button" aria-label="Open account menu"><img class="avatar" alt="Profile" /></button>
+        <div class="dropdown-content hidden">
+          <div class="user-info"><img class="avatar-preview" alt="Profile preview" /><p class="email"></p></div>
+          <button class="profile-btn" type="button">Profile settings</button>
+          <button class="logout-btn" type="button">Log out</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="popup_template">
+      <div class="popup_container">
+        <section class="popup" role="dialog" aria-modal="true">
+          <header class="header"><h2 class="popup_title"></h2><button class="close" type="button" aria-label="Close">×</button></header>
+          <div class="content"></div>
+          <div class="popup_actions"></div>
+        </section>
+      </div>
+    </template>
+
+    <template id="toast"><div class="toast"><p class="toast-message"></p><button class="toast-close" type="button" aria-label="Dismiss">×</button></div></template>
+    <script type="module" src="./dist/scripts/dashboard.js"></script>
+  </body>
+</html>

@@ -15,6 +15,7 @@ class ProjectState {
   private _lists: ListModel[] = [];
   private _listners: Listnertype[] = [];
   private _listListners: ListListnertype[] = [];
+  private _demoMode = false;
 
   constructor() {}
 
@@ -37,6 +38,26 @@ class ProjectState {
     await this.fetchProjects();
   }
 
+  public loadDemoData(): void {
+    this._demoMode = true;
+    this._lists = [
+      new ListModel("todo", "To do"),
+      new ListModel("in-progress", "In progress"),
+      new ListModel("done", "Done"),
+    ];
+    this._projects = [
+      new ProjectRules(1, "Refresh landing page", "Explore a clearer visual direction for the homepage.", "todo"),
+      new ProjectRules(2, "Review customer interviews", "Summarize the main themes from this week's conversations.", "todo"),
+      new ProjectRules(3, "Build the new dashboard", "Implement the approved project dashboard layout.", "in-progress"),
+      new ProjectRules(4, "Design onboarding flow", "Make the first-run experience simple and welcoming.", "in-progress"),
+      new ProjectRules(5, "Map competitor features", "Compare the core features across similar products.", "in-progress"),
+      new ProjectRules(6, "Set up project workspace", "Create the shared project structure and access.", "done"),
+      new ProjectRules(7, "Collect brand references", "Gather examples to guide the visual direction.", "done"),
+    ];
+    this._runListListners();
+    this._runListners();
+  }
+
   /**
    * @desc create a list
    * @param title :string
@@ -54,6 +75,11 @@ class ProjectState {
    * @desc fetch all lists for the current user from the API
    */
   public async fetchLists(): Promise<void> {
+    if (this._demoMode) {
+      this._runListListners();
+      return;
+    }
+
     try {
       const { lists } = await listApi.getLists();
       this._lists = lists.map((list) => new ListModel(list.id, list.title));
@@ -68,6 +94,11 @@ class ProjectState {
    * @desc fetch all projects for the current user from the API
    */
   public async fetchProjects(): Promise<void> {
+    if (this._demoMode) {
+      this._runListners();
+      return;
+    }
+
     try {
       const { projects } = await projectApi.getProjects();
       this._projects = projects.map(
@@ -92,6 +123,13 @@ class ProjectState {
    */
 
   public async createList(title: string): Promise<void> {
+    if (this._demoMode) {
+      this._lists.push(new ListModel(`demo-list-${Date.now()}`, title));
+      this._runListListners();
+      this._runListners();
+      return;
+    }
+
     try {
       const { list } = await listApi.createList(title);
       this._lists.push(new ListModel(list.id, list.title));
@@ -109,6 +147,14 @@ class ProjectState {
    */
 
   public async deleteList(listId: string): Promise<void> {
+    if (this._demoMode) {
+      this._lists = this._lists.filter((list) => list.id !== listId);
+      this._projects = this._projects.filter((project) => project.listId !== listId);
+      this._runListListners();
+      this._runListners();
+      return;
+    }
+
     try {
       await listApi.deleteList(listId);
 
@@ -131,6 +177,15 @@ class ProjectState {
    */
 
   public async editList(listId: string, title: string): Promise<void> {
+    if (this._demoMode) {
+      this._lists = this._lists.map((list) =>
+        list.id === listId ? { ...list, title } : list,
+      );
+      this._runListListners();
+      this._runListners();
+      return;
+    }
+
     try {
       await listApi.editList(listId, title);
 
@@ -162,6 +217,13 @@ class ProjectState {
 
     if (!listId) listId = this._lists[0].id;
 
+    if (this._demoMode) {
+      const nextId = Math.max(0, ...this._projects.map((project) => project.id)) + 1;
+      this._projects.push(new ProjectRules(nextId, title, desc, listId));
+      this._runListners();
+      return;
+    }
+
     try {
       const { project } = await projectApi.createProject(title, desc, listId);
 
@@ -185,6 +247,12 @@ class ProjectState {
    */
 
   public async deleteProject(projectId: number): Promise<void> {
+    if (this._demoMode) {
+      this._projects = this._projects.filter((project) => project.id !== projectId);
+      this._runListners();
+      return;
+    }
+
     try {
       await projectApi.deleteProject(projectId);
 
@@ -206,6 +274,14 @@ class ProjectState {
     projectId: number,
     value: { title: string; desc: string },
   ): Promise<void> {
+    if (this._demoMode) {
+      this._projects = this._projects.map((project) =>
+        project.id === projectId ? { ...project, ...value } : project,
+      );
+      this._runListners();
+      return;
+    }
+
     try {
       await projectApi.editProject(projectId, value);
 
@@ -231,6 +307,12 @@ class ProjectState {
     const project = this._projects.find((project) => project.id === +projectId);
 
     if (!project || project.listId === newListId) return;
+
+    if (this._demoMode) {
+      project.listId = newListId;
+      this._runListners();
+      return;
+    }
 
     try {
       await projectApi.changeProjectStatus(projectId, newListId);
