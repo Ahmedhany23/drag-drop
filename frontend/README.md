@@ -1,8 +1,12 @@
-# Drag and Drop Project
+# Frontend
 
-This project uses TypeScript for the app logic and Sass for styling.
+The browser client is written in TypeScript and styled with Sass. For the full project overview, feature list, backend setup, environment variables, and screenshot notes, see the [repository README](../README.md).
 
-## Setup
+## Screenshot
+
+![Task board with sample tasks in To do, In progress, and Done](docs/screenshots/board.png)
+
+## Frontend commands
 
 Install dependencies:
 
@@ -10,31 +14,16 @@ Install dependencies:
 npm install
 ```
 
-## Development
-
-Run the app with live reload plus TypeScript and Sass watch mode:
+Start the static server and TypeScript/Sass watch processes:
 
 ```bash
 npm run dev
 ```
 
-## Sass build
-
-If you change anything in `src/sass/`, it is compiled into `dist/main.css`.
-
-Watch Sass only:
-
-```bash
-npm run sass
-```
-
-Build Sass once:
+Build the stylesheet once:
 
 ```bash
 npm run sass:build
 ```
 
-## Project Structure
-
-- `src/sass/main.scss` is the Sass entry file.
-- `dist/main.css` is the compiled stylesheet used by the app.
+The development server serves `dist/`. The HTML entry pages and templates expected by the TypeScript components are not currently tracked in the repository.
